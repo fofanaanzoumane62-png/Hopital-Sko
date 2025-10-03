@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hôpital de Sikasso — Moderne (placeholders prêts)</title>
+  <meta name="description" content="Hôpital régional de Sikasso — site moderne avec emplacements d'images remplaçables" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <!--
+    PLACEHOLDERS recommandés (remplacez par vos fichiers) :
+      images/logo.png         -> logo (60×60 ou svg)
+      images/hero.jpg         -> image hero (1600×900 recommandé)
+      images/dept-1.jpg       -> departement 1 (800×500)
+      images/dept-2.jpg
+      images/dept-3.jpg
+      images/dept-4.jpg
+      images/doctor-1.jpg     -> avatar (400×400)
+      images/doctor-2.jpg
+      images/doctor-3.jpg
+      images/map.png
+      images/certif-1.png
+      images/certif-2.png
+  -->
+  <style>
+    :root{
+      --orange:#ff6a00;
+      --blue:#0066cc;
+      --bg:#f7f9fc;
+      --muted:#6b7280;
+      --glass: rgba(255,255,255,0.6);
+      --radius:14px;
+      --max-w:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      color:#0b1220;
+      background:linear-gradient(180deg,#fbfdff 0%,var(--bg) 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    .container{max-width:var(--max-w);margin:0 auto;padding:20px;}
+
+    /* Header */
+    .site-header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,0.62);backdrop-filter:blur(6px);border-bottom:1px solid rgba(11,18,32,0.04)}
+    .header-inner{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:10px 20px}
+    .brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit}
+    .logo-wrap{width:56px;height:56px;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--orange),var(--blue));}
+    .logo-wrap img{width:100%;height:100%;object-fit:contain;display:block}
+    .brand-text{font-size:18px}
+
+    /* Nav */
+    nav.nav{display:flex;align-items:center}
+    .nav-list{list-style:none;margin:0;padding:0;display:flex;gap:8px;align-items:center}
+    .nav-link{display:inline-block;padding:10px 14px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:600}
+    .nav-link:hover,.nav-link.active{color:var(--blue);background:rgba(0,102,204,0.06)}
+    .has-dropdown{position:relative}
+    .dropdown{position:absolute;top:46px;left:0;background:white;padding:8px;border-radius:10px;box-shadow:0 8px 28px rgba(5,10,25,0.08);display:none;min-width:180px}
+    .dropdown li{list-style:none}
+    .dropdown a{display:block;padding:8px;border-radius:8px;text-decoration:none;color:#0b1220}
+    .dropdown a:hover{background:var(--bg)}
+    .dropdown-toggle{background:none;border:none;font-weight:700;padding:10px 14px;border-radius:10px;cursor:pointer}
+    .cta-group{display:flex;align-items:center;gap:12px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:linear-gradient(90deg,var(--orange),#ff8e3c);color:white;box-shadow:0 6px 20px rgba(255,106,0,0.16)}
+    .btn-ghost{background:transparent;border:1px solid rgba(11,18,32,0.06);padding:9px 12px}
+    .hamburger{display:none;background:none;border:0;padding:8px;border-radius:8px}
+    .hamburger span{display:block;height:3px;width:22px;background:#0b1220;margin:4px 0;border-radius:3px}
+
+    /* Generic image wrapper (shows a clean placeholder if image missing) */
+    .img-wrap{position:relative;overflow:hidden;border-radius:14px;background:linear-gradient(180deg, rgba(0,102,204,0.04), rgba(255,106,0,0.02));min-height:120px;display:flex;align-items:center;justify-content:center}
+    .img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+    .img-wrap.no-img{background:linear-gradient(180deg, #fff, var(--bg));border:2px dashed rgba(11,18,32,0.06)}
+    .img-wrap.no-img::after{
+      content:attr(data-placeholder);
+      position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;font-size:15px;padding:10px;text-align:center
+    }
+
+    /* Hero */
+    .hero{padding:48px 0}
+    .hero-grid{display:grid;grid-template-columns:1fr 480px;gap:36px;align-items:center}
+    .hero-content h1{font-size:40px;margin:0 0 12px}
+    .hero-content .accent{background:linear-gradient(90deg,var(--orange),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{color:var(--muted);font-size:16px;margin-bottom:18px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .trust{display:flex;gap:10px;margin-top:16px}
+    .cert-mini{height:40px;padding:6px 10px;background:var(--glass);border-radius:8px;font-weight:700;display:flex;align-items:center;gap:8px}
+
+    /* Sections */
+    .section{padding:56px 0}
+    .section-title{font-size:22px;margin:0 0 12px}
+    .section-sub{color:var(--muted);margin-bottom:18px}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .card{background:white;border-radius:16px;padding:18px;box-shadow:0 8px 30px rgba(11,18,32,0.04)}
+    .card-icon{font-size:28px;margin-bottom:8px}
+    .dept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .dept-item{background:linear-gradient(180deg,white,#fcfeff);padding:18px;border-radius:14px;box-shadow:0 8px 20px rgba(11,18,32,0.04);text-align:left}
+    .dept-img{height:120px;border-radius:10px;overflow:hidden}
+
+    .team-grid{display:flex;gap:18px;flex-wrap:wrap}
+    .member{background:white;padding:12px;border-radius:12px;min-width:180px;text-align:center;box-shadow:0 8px 20px rgba(11,18,32,0.04)}
+    .avatar{height:120px;width:120px;border-radius:12px;margin:0 auto 10px;overflow:hidden}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* Booking */
+    .booking-card{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:center;background:white;padding:20px;border-radius:16px;box-shadow:0 20px 50px rgba(11,18,32,0.06)}
+    .booking-form{display:flex;flex-direction:column;gap:10px}
+    .booking-form label{display:flex;flex-direction:column;font-size:14px;color:var(--muted)}
+    .booking-form input, .booking-form select{padding:10px;border-radius:10px;border:1px solid rgba(11,18,32,0.06)}
+
+    /* Footer */
+    .site-footer{background:#fff;padding:32px 0;border-top:1px solid rgba(11,18,32,0.04)}
+    .footer-grid{display:grid;grid-template-columns:1fr 220px 320px;gap:20px}
+    .map-wrap{height:120px;border-radius:12px;overflow:hidden}
+    .footer-bottom{text-align:center;padding:18px 0;color:var(--muted);font-size:14px}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero-grid{grid-template-columns:1fr}
+      nav.nav{display:none}
+      .hamburger{display:block}
+      .header-inner{padding:8px 16px}
+    }
+    @media (max-width:700px){
+      .booking-card{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr}
+    }
+    nav.open{position:fixed;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0.98),rgba(250,250,250,0.98));display:flex;flex-direction:column;padding:60px 20px;z-index:80}
+    nav.open .nav-list{flex-direction:column;gap:6px}
+    a:focus, button:focus, input:focus, select:focus{outline:3px solid rgba(0,102,204,0.12);outline-offset:2px}
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header" id="header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <div class="logo-wrap" title="Hopital">
+          <!-- Remplacez images/logo.png par votre logo (SVG ou PNG). -->
+          <img id="logo-img" src="New tof/Logo.jpeg" alt="Logo Hôpital de Sikasso" onerror="this.style.display='none'; this.closest('.logo-wrap').classList.add('no-img');" />
+        </div>
+        <div class="brand-text"><strong>Hôpital</strong> Sikasso</div>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <ul class="nav-list" role="menubar">
+          <li><a href="#home" class="nav-link active">Accueil</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li class="has-dropdown">
+            <button class="nav-link dropdown-toggle" aria-expanded="false">Départements ▾</button>
+            <ul class="dropdown" role="menu" aria-label="Départements">
+              <li><a href="#dept-1">Urgences</a></li>
+              <li><a href="#dept-2">Maternité & Pediatrie</a></li>
+              <li><a href="#dept-3">Imagerie</a></li>
+              <li><a href="#dept-4">Laboratoire</a></li>
+            </ul>
+          </li>
+          <li><a href="#team" class="nav-link">Équipe</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="cta-group">
+        <a class="btn btn-primary" href="#booking">Prendre RDV</a>
+        <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1 id="hero-title">Soins d'excellence à <span class="accent">Sikasso</span></h1>
+        <p class="lead">Un hôpital moderne, réactif et humain — urgences 24/7, spécialistes qualifiés.</p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-primary large">Prendre RDV</a>
+          <a href="#services" class="btn btn-ghost">Nos services</a>
+        </div>
+        <div class="trust" aria-hidden="true">
+          <div class="cert-mini"><img src="New tof/Photo-1.jpg" alt="certif 1" style="height:24px;object-fit:contain;margin-right:8px" onerror="this.style.display='none'">CERTIF_1</div>
+          <div class="cert-mini"><img src="New tof/Photo 2.jpg" alt="certif 2" style="height:24px;object-fit:contain;margin-right:8px" onerror="this.style.display='none'">CERTIF_2</div>
+        </div>
+      </div>
+
+      <div class="hero-visual img-wrap" data-placeholder="HERO_IMAGE (remplacez images/hero.jpg)">
+        <!-- Remplacez images/hero.jpg par votre image hero. -->
+        <img id="hero-img" src="New tof/Photo-1.jpg" alt="Façade Hôpital de Sikasso - HERO_IMAGE" onerror="this.style.display='none'; this.closest('.img-wrap').classList.add('no-img');" />
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section services" aria-labelledby="services-title">
+    <div class="container">
+      <h2 id="services-title" class="section-title">Nos services</h2>
+      <p class="section-sub">Soins, diagnostics et accompagnement — pensés pour la communauté.</p>
+      <div class="cards" role="list">
+        <article class="card" role="listitem"><div class="card-icon" aria-hidden="true">🩺</div><h3>Consultations + Pediatrie</h3><p>Des spécialistes en consultation programmée et libre.</p></article>
+        <article class="card" role="listitem"><div class="card-icon" aria-hidden="true">🚑</div><h3>Urgences 24/7</h3><p>Prise en charge immédiate des situations critiques.</p></article>
+        <article class="card" role="listitem"><div class="card-icon" aria-hidden="true">🧪</div><h3>Laboratoire</h3><p>Analyses complètes avec résultats rapides.</p></article>
+        <article class="card" role="listitem"><div class="card-icon" aria-hidden="true">🩻</div><h3>Imagerie</h3><p>Radiologie, échographie et autres examens performants.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPARTMENTS -->
+  <section id="departements" class="section dept" aria-labelledby="dept-title">
+    <div class="container">
+      <h2 id="dept-title" class="section-title">Départements</h2>
+      <div class="dept-grid">
+        <div class="dept-item" id="dept-1">
+          <div class="dept-img img-wrap" data-placeholder="DEPT_IMAGE (remplacez images/dept-1.jpg)"><img src="New tof/Urgence.jpeg" alt="Urgences - DEPT_IMAGE" onerror="this.style.display='none'; this.closest('.img-wrap').classList.add('no-img');"></div>
+          <h3>Urgences</h3>
+          <p>Équipe dédiée 24/7 pour les soins critiques.</p>
+        </div>
+
+        <div class="dept-item" id="dept-2">
+          <div class="dept-img img-wrap" data-placeholder="DEPT_IMAGE (remplacez images/dept-2.jpg)"><img src="New tof/Marternité.jpeg" alt="Maternité - DEPT_IMAGE" onerror="this.style.display='none'; this.closest('.img-wrap').classList.add('no-img');"></div>
+          <h3>Maternité</h3>
+          <p>Salle d'accouchement moderne et suivi prénatal.</p>
+        </div>
+
+        <div class="dept-item" id="dept-3">
+          <div class="dept-img img-wrap" data-placeholder="DEPT_IMAGE (remplacez images/dept-3.jpg)"><img src="New tof/Imagerie.jpeg" alt="Imagerie - DEPT_IMAGE" onerror="this.style.display='none'; this.closest('.img-wrap').classList.add('no-img');"></div>
+          <h3>Imagerie</h3>
+          <p>Équipements numériques pour diagnostics précis.</p>
+        </div>
+
+        <div class="dept-item" id="dept-4">
+          <div class="dept-img img-wrap" data-placeholder="DEPT_IMAGE (remplacez images/dept-4.jpg)"><img src="New tof/Labo.jpeg" alt="Laboratoire - DEPT_IMAGE" onerror="this.style.display='none'; this.closest('.img-wrap').classList.add('no-img');"></div>
+          <h3>Laboratoire</h3>
+          <p>Analyses biologiques et microbiologie.</p>
+        </div>
+
+         <div class="dept-item" id="dept-5">
+          <div class="dept-img img-wrap" data-placeholder="DEPT_IMAGE (remplacez images/dept-2.jpg)"><img src="New tof/Urologie.jpeg" alt="Urologie - DEPT_IMAGE" onerror="this.style.display='none'; this.closest('.img-wrap').classList.add('no-img');"></div>
+          <h3>Urologie</h3>
+          <p>Notre service d'Urologie vous acceuille avce bienvellance pour une prise en charge spécialisé,confidentialité et adaptée a vos besoins.</p>
+        </div>
+        
+       <div class="dept-item" id="dept-6">
+          <div class="dept-img img-wrap" data-placeholder="DEPT_IMAGE (remplacez images/dept-2.jpg)"><img src="New tof/photo 3.jpg" alt="Urologie - DEPT_IMAGE" onerror="this.style.display='none'; this.closest('.img-wrap').classList.add('no-img');"></div>
+          <h3>Administrations</h3> 
+          <p>Nous accompagnons chaque patient avec bienveillance, respect et professionnalisme tout au long de son parcours de soins au sein de notre hopital public .</p>
+        </div>
+        
+       <div class="dept-item" id="dept-7">
+          <div class="dept-img img-wrap" data-placeholder="DEPT_IMAGE (remplacez images/dept-2.jpg)"><img src="New tof/Pharmacie.webp" alt="Urologie - DEPT_IMAGE" onerror="this.style.display='none'; this.closest('.img-wrap').classList.add('no-img');"></div>
+          <h3>Pharmacie</h3> 
+          <p>Dans notre pharmacie, nous accapagnons chaque patient avec écoute, expoertise et bienveillance pour garantire une prise en charge sécurisée et personnalisée de ses traitements.</p>
+      </div>
+
+       <div class="dept-item" id="dept-8">
+          <div class="dept-img img-wrap" data-placeholder="DEPT_IMAGE (remplacez images/dept-2.jpg)"><img src="New tof/Cantine.webp" alt="Urologie - DEPT_IMAGE" onerror="this.style.display='none'; this.closest('.img-wrap').classList.add('no-img');"></div>
+          <h3>Cantine</h3> 
+          <p>Suivre chaque convivialité et respect de ses besoins pour offrir une expérience nourrissante, équilibre et chaleureuse.</p>
+      </div>
+
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team" class="section team" aria-labelledby="team-title">
+    <div class="container">
+      <h2 id="team-title" class="section-title">Notre équipe</h2>
+      <p class="section-sub">Médecins, infirmiers et personnel engagé.</p>
+      <div class="team-grid" role="list">
+        <figure class="member" role="listitem">
+          <div class="avatar img-wrap" data-placeholder="DOCTOR_1 (remplacez images/doctor-1.jpg)"><img src="New tof/Assita Sissoko Chef Unité Sécrétariat.jpg" alt="Dr A. Sissoko - DOCTOR_1" onerror="this.style.display='none'; this.closest('.img-wrap').classList.add('no-img');"></div>
+          <figcaption><strong>Dr. Assitan Sissoko</strong><br><span>Chef unité sécretariat</span></figcaption>
+        </figure>
+
+        <figure class="member" role="listitem">
+          <div class="avatar img-wrap" data-placeholder="DOCTOR_2 (remplacez images/doctor-2.jpg)"><img src="New tof/Hamidoukonate Suirveillant Generale.jpg" alt="Dr H.Konaté - DOCTOR_2" onerror="this.style.display='none'; this.closest('.img-wrap').classList.add('no-img');"></div>
+          <figcaption><strong>Dr. Hamidou Konaté</strong><br><span>Surveillant Générale</span></figcaption>
+        </figure>
+
+        <figure class="member" role="listitem">
+          <div class="avatar img-wrap" data-placeholder="DOCTOR_3 (remplacez images/doctor-3.jpg)"><img src="New tof/DR assetoucissouma Medecin DG.jpg" alt="Dr A. Cissouma - DOCTOR_3" onerror="this.style.display='none'; this.closest('.img-wrap').classList.add('no-img');"></div>
+          <figcaption><strong>Dr. Assetou Cissouma</strong><br><span>Medecin DG</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="booking" class="section booking" aria-labelledby="booking-title">
+    <div class="container booking-card" role="region" aria-label="Prise de rendez-vous">
+      <div>
+        <h3 id="booking-title">Réservez votre consultation</h3>
+        <p>Choisissez la spécialité et un créneau disponible — confirmation par SMS.</p>
+        <ul>
+          <li>Consultation en ligne</li>
+          <li>Rappel par SMS</li>
+          <li>Option téléconsultation</li>
+        </ul>
+      </div>
+
+      <form class="booking-form" aria-label="Formulaire de prise de rendez-vous">
+        <label>Nom complet <input type="text" name="name" placeholder="Nom Prénom" required></label>
+        <label>Téléphone <input type="tel" name="phone" placeholder="+223 6X XX XX XX" required></label>
+        <label>Département
+          <select name="dept" aria-label="Département">
+            <option>Urgences</option>
+            <option>Maternité</option>
+            <option>Imagerie</option>
+            <option>Laboratoire</option>
+          </select>
+        </label>
+        <label>Date <input type="date" name="date" required></label>
+        <button class="btn btn-primary" type="submit">Envoyer</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- CONTACT / FOOTER -->
+  <footer id="contact" class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
+      <div>
+        <h4>Hôpital de Sikasso</h4>
+        <p>Adresse: Lafiabougou Rue Principale, BP 82 Sikasso — Tél: +223 21 62 00 01</p>
+        <p></p>
+        <div class="map-wrap img-wrap" data-placeholder="MAP_IMAGE (remplacez images/map.png)">
+          <img src="New tof/Localisation.jpeg" alt="Carte Hôpital - MAP_IMAGE" onerror="this.style.display='none'; this.closest('.img-wrap').classList.add('no-img');">
+        </div>
+      </div>
+
+      <div>
+        <h5>Liens rapides</h5>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#departements">Départements</a></li>
+          <li><a href="#booking">RDV</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>Newsletter</h5>
+        <p>Recevez les dernières informations et campagnes de santé.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Merci pour votre abonnement !');">
+          <input type="email" placeholder="votre.email@mail.com" required>
+          <button class="btn btn-secondary" type="submit">S'abonner</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="container footer-bottom"><p>© 2025 Hôpital de Sikasso — Tous droits réservés - Devéloppé par Fofana Anzoumane.</p></div>
+  </footer>
+
+  <!-- JS: menu, smooth scroll, et gestion des placeholders d'images -->
+  <script>
+    (function(){
+      const $ = (s,ctx=document)=>ctx.querySelector(s);
+      const $$ = (s,ctx=document)=>Array.from(ctx.querySelectorAll(s));
+
+      // Mobile menu toggle
+      const hamburger = $('#hamburger');
+      const nav = $('#nav');
+      hamburger && hamburger.addEventListener('click', ()=>{
+        nav.classList.toggle('open');
+        hamburger.classList.toggle('is-open');
+        document.body.classList.toggle('nav-open');
+      });
+
+      // Dropdown accessible
+      $$('.has-dropdown').forEach(item=>{
+        const btn = item.querySelector('.dropdown-toggle');
+        const dropdown = item.querySelector('.dropdown');
+        btn && btn.addEventListener('click', e=>{
+          e.stopPropagation();
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          dropdown.style.display = expanded ? 'none' : 'block';
+        });
+        document.addEventListener('click', (e)=>{
+          if(!item.contains(e.target)){ item.querySelector('.dropdown-toggle').setAttribute('aria-expanded','false'); item.querySelector('.dropdown').style.display='none'; }
+        });
+      });
+
+      // Smooth scroll & active link
+      $$('.nav-link').forEach(a=>{
+        a.addEventListener('click', e=>{
+          const href = a.getAttribute('href');
+          if(href && href.startsWith('#')){
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+            $$('.nav-link').forEach(n=>n.classList.remove('active'));
+            a.classList.add('active');
+            // close mobile nav
+            if(document.body.classList.contains('nav-open')){ nav.classList.remove('open'); document.body.classList.remove('nav-open'); hamburger.classList.remove('is-open'); }
+          }
+        });
+      });
+
+      // Booking form demo
+      const bookingForm = document.querySelector('.booking-form');
+      bookingForm && bookingForm.addEventListener('submit', e=>{
+        e.preventDefault();
+        const fd = new FormData(bookingForm);
+        alert('Merci ' + (fd.get('name') || '') + ' ! Votre demande a été reçue.');
+        bookingForm.reset();
+      });
+
+      // Manage image placeholders: hide broken <img> and show wrapper placeholder
+      document.querySelectorAll('.img-wrap').forEach(wrapper=>{
+        const img = wrapper.querySelector('img');
+        // if no img tag present, show placeholder via CSS (data-placeholder)
+        if(!img){ wrapper.classList.add('no-img'); return; }
+        // on error hide img and add no-img
+        img.addEventListener('error', ()=>{
+          img.style.display = 'none';
+          wrapper.classList.add('no-img');
+        });
+        // on load ensure placeholder removed
+        img.addEventListener('load', ()=>{
+          wrapper.classList.remove('no-img');
+        });
+        // if browser already failed to load (cached), check naturalWidth
+        setTimeout(()=>{ if(img.complete && img.naturalWidth === 0){ img.style.display='none'; wrapper.classList.add('no-img'); } }, 100);
+      });
+
+      // ESC closes menus
+      document.addEventListener('keydown', e=>{
+        if(e.key === 'Escape'){ document.body.classList.remove('nav-open'); nav.classList.remove('open'); hamburger && hamburger.classList.remove('is-open'); $$('.dropdown').forEach(d=>d.style.display='none'); }
+      });
+    })();
+  </script>
+</body>
+</html>
